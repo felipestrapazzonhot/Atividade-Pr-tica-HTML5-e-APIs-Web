@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Caderneta</title>
+  <meta name="description" content="Objetivo, tecnologias e estrutura semântica do projeto Caderneta, feito para a atividade prática de HTML5 e APIs Web.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="capa">
+    <div class="marca">
+      <p class="logo">Caderneta<span>.</span></p>
+    </div>
+    <p class="slogan">seu extrato financeiro, linha por linha</p>
+    <nav class="principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html" aria-current="page">Sobre o projeto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="objetivo" aria-labelledby="objetivo-heading">
+      <p class="eyebrow">Atividade prática</p>
+      <h1 id="objetivo-heading">Sobre o projeto Caderneta</h1>
+      <p>A Caderneta é um site de duas páginas construído para a atividade prática de HTML5 e APIs Web. O tema escolhido foi finanças pessoais: em vez de um site apenas informativo, ele funciona como uma pequena ferramenta real de controle de receitas e despesas, guardando tudo diretamente no navegador — sem servidor, sem cadastro.</p>
+      <p><span class="selo">Projeto acadêmico</span></p>
+    </section>
+
+    <section id="tecnologias" aria-labelledby="tecnologias-heading">
+      <h2 id="tecnologias-heading">APIs da plataforma Web utilizadas</h2>
+      <p>Além da estrutura semântica em HTML5, o projeto implementa três recursos nativos do navegador:</p>
+      <div class="tabela-scroll">
+        <table>
+          <caption>APIs Web e onde cada uma é usada</caption>
+          <thead>
+            <tr>
+              <th scope="col">API</th>
+              <th scope="col">Onde é usada</th>
+              <th scope="col">O que faz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web Storage <code>(localStorage)</code></td>
+              <td>Seção "Meus lançamentos", na página inicial</td>
+              <td>Salva e recupera as receitas e despesas cadastradas, mantendo os dados entre visitas.</td>
+            </tr>
+            <tr>
+              <td>Canvas API</td>
+              <td>Seção "Despesas por categoria"</td>
+              <td>Desenha, em tempo real, um gráfico de barras com o total de despesas de cada categoria.</td>
+            </tr>
+            <tr>
+              <td>Notifications API</td>
+              <td>Seção "Alerta de orçamento"</td>
+              <td>Envia uma notificação do navegador quando as despesas somadas ultrapassam o limite definido pelo usuário.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="estrutura" aria-labelledby="estrutura-heading">
+      <h2 id="estrutura-heading">Estrutura semântica HTML5</h2>
+      <p>As duas páginas seguem a mesma estrutura de marcação, para deixar clara a função de cada parte do documento:</p>
+      <ul class="lista-dicas">
+        <li><strong>&lt;header&gt;</strong> — cabeçalho fixo no topo, com a marca do site e a navegação principal.</li>
+        <li><strong>&lt;nav&gt;</strong> — links de navegação entre <code>index.html</code> e <code>sobre.html</code>, presente no cabeçalho.</li>
+        <li><strong>&lt;main&gt;</strong> — envolve todo o conteúdo principal de cada página, fora de cabeçalho e rodapé.</li>
+        <li><strong>&lt;section&gt;</strong> — cada bloco de conteúdo (saldo, dicas, tabela, lançamentos, gráfico, alertas) é uma seção independente e identificada.</li>
+        <li><strong>&lt;footer&gt;</strong> — rodapé com créditos da atividade e um link de volta para a página inicial.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Atividade Prática — HTML5 semântico e APIs Web (Web Storage, Canvas e Notifications).</p>
+    <nav aria-label="Rodapé"><a href="index.html">← Voltar ao início</a></nav>
+    <p class="copyright">&copy; 2026 Caderneta.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

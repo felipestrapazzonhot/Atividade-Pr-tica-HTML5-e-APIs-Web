@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderneta — Controle Financeiro Pessoal</title>
+  <meta name="description" content="Caderneta: um site para acompanhar receitas e despesas, com gráfico automático e alertas de orçamento direto no navegador.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="capa">
+    <div class="marca">
+      <p class="logo">Caderneta<span>.</span></p>
+    </div>
+    <p class="slogan">seu extrato financeiro, linha por linha</p>
+    <nav class="principal" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="sobre.html">Sobre o projeto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO: saldo ao vivo, calculado a partir do localStorage -->
+    <section id="inicio" aria-labelledby="saldo-heading">
+      <p class="eyebrow">Extrato ao vivo</p>
+      <div class="folha-saldo">
+        <h1 id="saldo-heading">Saldo atual</h1>
+        <p class="saldo-valor" id="saldoAtual" data-tipo="neutro">R$ 0,00</p>
+        <p class="saldo-legenda">Calculado a partir dos seus lançamentos, guardados neste navegador com a <code>Web Storage API</code>.</p>
+      </div>
+    </section>
+
+    <!-- TEXTO SOBRE O TEMA + IMAGEM COM ALT -->
+    <section id="sobre-tema" aria-labelledby="sobre-tema-heading">
+      <h2 id="sobre-tema-heading">Por que controlar as finanças?</h2>
+      <div class="texto-com-imagem">
+        <div>
+          <p>Controlar o próprio dinheiro não é sobre planilhas complicadas: é sobre saber, todos os dias, quanto entra, quanto sai e quanto sobra. A Caderneta nasceu para ser o equivalente digital de um bom caderno de contas — simples, direto e sempre à mão.</p>
+          <p>Cada lançamento que você adiciona fica salvo apenas no seu navegador, atualiza o saldo no topo da página e entra automaticamente no gráfico de despesas logo abaixo.</p>
+        </div>
+        <img class="ilustracao" src="cardeneta.jpg" alt="Ilustração de uma caderneta financeira aberta, com uma caneta cruzando as páginas, uma pilha de moedas e uma linha de crescimento no canto superior direito">
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section id="dicas" aria-labelledby="dicas-heading">
+      <h2 id="dicas-heading">5 hábitos de quem tem as contas em dia</h2>
+      <ul class="lista-dicas">
+        <li><strong>Anote tudo, até o cafezinho.</strong> Pequenas despesas somadas costumam pesar mais do que parecem no fim do mês.</li>
+        <li><strong>Separe receita de despesa fixa e variável.</strong> Isso deixa claro quanto do seu orçamento já está comprometido.</li>
+        <li><strong>Defina um limite mensal por categoria.</strong> Um número concreto é mais fácil de respeitar do que uma boa intenção.</li>
+        <li><strong>Revise o extrato uma vez por semana.</strong> Hábito curto e constante vale mais do que mutirão no fim do mês.</li>
+        <li><strong>Guarde uma reserva antes de gastar o resto.</strong> Trate a poupança como uma conta a pagar, não como sobra.</li>
+      </ul>
+    </section>
+
+    <!-- TABELA -->
+    <section id="modelo" aria-labelledby="modelo-heading">
+      <h2 id="modelo-heading">Modelo de orçamento mensal</h2>
+      <p>Uma referência simples para quem está começando a organizar as contas, considerando uma renda de R$ 3.000,00:</p>
+      <div class="tabela-scroll">
+        <table>
+          <caption>Distribuição sugerida por categoria</caption>
+          <thead>
+            <tr>
+              <th scope="col">Categoria</th>
+              <th scope="col">% da renda</th>
+              <th scope="col" class="valor">Valor sugerido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Moradia</td><td>30%</td><td class="valor">R$ 900,00</td></tr>
+            <tr><td>Alimentação</td><td>15%</td><td class="valor">R$ 450,00</td></tr>
+            <tr><td>Transporte</td><td>10%</td><td class="valor">R$ 300,00</td></tr>
+            <tr><td>Lazer</td><td>10%</td><td class="valor">R$ 300,00</td></tr>
+            <tr><td>Poupança / investimentos</td><td>20%</td><td class="valor">R$ 600,00</td></tr>
+            <tr><td>Outros</td><td>15%</td><td class="valor">R$ 450,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS: Web Storage API -->
+    <section id="lancamentos" aria-labelledby="lancamentos-heading">
+      <h2 id="lancamentos-heading">Meus lançamentos</h2>
+      <p>Adicione receitas e despesas abaixo. Tudo é salvo com <code>localStorage</code> e continua aqui mesmo se você fechar o navegador.</p>
+
+      <form id="formLancamento">
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" name="descricao" maxlength="40" placeholder="Ex: Supermercado" required>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria">
+            <option>Moradia</option>
+            <option>Alimentação</option>
+            <option>Transporte</option>
+            <option>Lazer</option>
+            <option>Saúde</option>
+            <option>Salário</option>
+            <option>Outros</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo">
+            <option value="despesa">Despesa</option>
+            <option value="receita">Receita</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="valor">Valor (R$)</label>
+          <input type="number" id="valor" name="valor" min="0.01" step="0.01" placeholder="0,00" required>
+        </div>
+        <button type="submit" class="botao-carimbo">Lançar</button>
+      </form>
+
+      <div class="tabela-scroll">
+        <table id="tabelaLancamentos">
+          <caption>Lançamentos salvos neste navegador</caption>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Descrição</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="valor">Valor</th>
+              <th scope="col"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="corpoLancamentos"></tbody>
+        </table>
+      </div>
+      <p id="mensagemVazia" class="vazio">Nenhum lançamento ainda. Adicione o primeiro no formulário acima.</p>
+    </section>
+
+    <!-- GRÁFICO: Canvas API -->
+    <section id="grafico" aria-labelledby="grafico-heading">
+      <h2 id="grafico-heading">Despesas por categoria</h2>
+      <div class="cartao-grafico">
+        <canvas id="graficoDespesas" width="600" height="320" role="img" aria-label="Gráfico de barras mostrando o total de despesas em cada categoria"></canvas>
+        <p class="legenda-grafico">Desenhado dinamicamente com a <code>Canvas API</code> a partir dos seus lançamentos de despesa.</p>
+      </div>
+    </section>
+
+    <!-- ALERTAS: Notifications API -->
+    <section id="alertas" aria-labelledby="alertas-heading">
+      <h2 id="alertas-heading">Alerta de orçamento</h2>
+      <p>Defina um limite mensal de despesas. Quando o total ultrapassar esse valor, você recebe uma notificação do navegador com a <code>Notifications API</code>.</p>
+      <div class="campo" style="max-width: 260px;">
+        <label for="orcamento">Limite mensal (R$)</label>
+        <input type="number" id="orcamento" name="orcamento" min="0" step="0.01" placeholder="Ex: 1500,00">
+      </div>
+      <p>
+        <button id="btnAtivarNotificacoes" class="botao-carimbo secundario" type="button">Ativar notificações</button>
+      </p>
+      <p id="statusNotificacao" class="status-notificacao" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Atividade Prática — HTML5 semântico e APIs Web (Web Storage, Canvas e Notifications).</p>
+    <nav aria-label="Rodapé"><a href="sobre.html">Sobre este projeto →</a></nav>
+    <p class="copyright">&copy; 2026 Caderneta.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
